@@ -1,1 +1,0 @@
-# edelweissnf-personal-web
