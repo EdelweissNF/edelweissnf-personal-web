@@ -15,7 +15,7 @@
 <link rel="stylesheet" href="css/personal.css">
 </head>
 <body>
-<div class="cosmos-bg" aria-hidden="true"><span class="cosmos-glow"></span><span class="cosmos-grid"></span></div>
+<div class="cosmos-bg" aria-hidden="true"><span class="cosmos-glow"></span><span class="cosmos-grid"></span><span class="meteor"></span><span class="meteor"></span></div>
 <header class="site-header">
   <div class="container nav-inner">
     <a class="brand" href="./" aria-label="EdelweissNF home"><span class="brand-light"></span><span>EdelweissNF</span></a>
@@ -29,17 +29,39 @@
 <main class="container">
   <section class="hero">
     <div class="hero-copy">
-      <p class="eyebrow"><span class="status-pulse"></span> PERSONAL DIGITAL SPACE <span class="eyebrow-line"></span> 2026</p>
+      <p class="eyebrow"><span class="status-pulse"></span> PERSONAL DIGITAL SPACE / 2026</p>
       <h1 class="hero-title">Edelweiss<span class="hero-period">.</span></h1>
       <p class="hero-tagline">Building quietly. Learning continuously.</p>
       <p class="hero-intro">A self-directed learner exploring how technology and complex systems work.</p>
-      <div class="hero-meta"><span>Curiosity → Learning → Building</span><span class="meta-dot"></span><span>Manado, Indonesia</span></div>
+      <div class="hero-meta"><span>Curiosity → Learning → Building</span><span class="location"><svg width="13" height="13" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true"><path d="M17 8c0 5-7 11-7 11S3 13 3 8a7 7 0 1 1 14 0Z"/><circle cx="10" cy="8" r="2.5"/></svg>Manado, Indonesia</span></div>
     </div>
-    <div class="hero-visual" aria-label="A quiet planet with orbital rings">
-      <div class="planet-orbit orbit-one"></div><div class="planet-orbit orbit-two"></div>
-      <div class="planet-halo"></div><div class="planet"><span class="planet-shadow"></span><span class="planet-streak"></span></div>
-      <span class="planet-moon"></span><span class="planet-star star-a"></span><span class="planet-star star-b"></span><span class="planet-star star-c"></span>
-      <span class="planet-caption">NEBULA / 001</span>
+    <div class="hero-visual" role="group" aria-label="Explore the solar system">
+      <div class="solar-plane">
+        <svg class="orbits" aria-hidden="true" fill="none" stroke="currentColor">
+          <ellipse cx="50%" cy="50%" rx="8%" ry="17%"/>
+          <ellipse cx="50%" cy="50%" rx="12%" ry="21%"/>
+          <ellipse cx="50%" cy="50%" rx="17%" ry="26%"/>
+          <ellipse cx="50%" cy="50%" rx="22%" ry="30%"/>
+          <ellipse cx="50%" cy="50%" rx="28%" ry="34%"/>
+          <ellipse cx="50%" cy="50%" rx="34%" ry="38%"/>
+          <ellipse cx="50%" cy="50%" rx="40%" ry="42%"/>
+          <ellipse cx="50%" cy="50%" rx="46%" ry="46%"/>
+        </svg>
+        <span class="sun" role="img" aria-label="Sun"></span>
+        <button type="button" class="planet mercury" aria-label="Mercury" aria-pressed="false" data-fact="Mercury completes an orbit in just 88 Earth days."><span></span></button>
+        <button type="button" class="planet venus" aria-label="Venus" aria-pressed="false" data-fact="A thick blanket of carbon dioxide makes Venus the hottest planet."><span></span></button>
+        <button type="button" class="planet earth" aria-label="Earth" aria-pressed="false" data-fact="Earth is the only world known to support life."><span></span></button>
+        <button type="button" class="planet mars" aria-label="Mars" aria-pressed="false" data-fact="Iron oxides in the dust give Mars its rusty red color."><span></span></button>
+        <button type="button" class="planet jupiter" aria-label="Jupiter" aria-pressed="false" data-fact="Jupiter’s Great Red Spot is a storm wider than Earth."><span></span></button>
+        <button type="button" class="planet saturn" aria-label="Saturn" aria-pressed="false" data-fact="Saturn’s bright rings are made mostly of pieces of water ice."><span></span></button>
+        <button type="button" class="planet uranus" aria-label="Uranus" aria-pressed="false" data-fact="Uranus spins on its side, tilted about 98 degrees."><span></span></button>
+        <button type="button" class="planet neptune" aria-label="Neptune" aria-pressed="false" data-fact="Winds on Neptune can reach 2,000 kilometers per hour."><span></span></button>
+      </div>
+      <div class="solar-caption">
+        <div class="solar-info" role="status" aria-atomic="true">Select a planet to explore</div>
+        <button type="button" class="solar-close" aria-label="Clear selection" hidden>×</button>
+        <button type="button" class="solar-motion" aria-label="Pause motion" aria-pressed="false"><svg width="12" height="12" viewBox="0 0 12 12" aria-hidden="true" fill="currentColor"><path d="M3 1h2v10H3zm4 0h2v10H7z"/></svg></button>
+      </div>
     </div>
   </section>
 

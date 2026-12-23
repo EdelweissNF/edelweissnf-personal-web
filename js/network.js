@@ -100,7 +100,3 @@
   }).observe(canvas);
   select(-1);
 })();
-for (const [name, text, url] of RESOURCES) {
-  const p = el("p"); p.append(link(url, "Open " + name));
-  document.getElementById("resources").append(card(name, el("p", text), p));
-}

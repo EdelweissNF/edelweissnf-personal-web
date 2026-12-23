@@ -38,3 +38,65 @@ volumeControl.addEventListener("input",()=>{player.volume=Number(volumeControl.v
 player.addEventListener("ended",()=>{loadTrack(trackIndex+1);playTrack()});
 player.addEventListener("error",()=>{musicLabel.textContent="Unavailable";musicButton.setAttribute("aria-pressed","false");musicButton.setAttribute("aria-label","Track unavailable; skip to next")});
 loadTrack(0);
+
+// Cosmic hero: native buttons handle Enter, Space and touch activation.
+(() => {
+  const hero = document.querySelector('.hero-visual');
+  if (!hero) return;
+  const planets = [...hero.querySelectorAll('.planet')];
+  const caption = hero.querySelector('.solar-info');
+  const hint = caption.textContent;
+  const clear = hero.querySelector('.solar-close');
+  const motion = hero.querySelector('.solar-motion');
+  let selected = null;
+
+  function select(planet) {
+    selected?.setAttribute('aria-pressed', 'false');
+    selected = planet;
+    clear.hidden = !planet;
+    if (!planet) {
+      caption.textContent = hint;
+      return;
+    }
+    planet.setAttribute('aria-pressed', 'true');
+    caption.replaceChildren(el('strong', planet.getAttribute('aria-label')), ' — ' + planet.dataset.fact);
+  }
+
+  for (const planet of planets) {
+    planet.addEventListener('click', event => {
+      let target = planet;
+      // Large hit areas can overlap on phones. Prefer the nearest sphere.
+      if (event.detail) {
+        let best = Infinity;
+        for (const other of planets) {
+          const box = other.getBoundingClientRect();
+          const distance = Math.hypot(box.left + box.width / 2 - event.clientX,
+                                      box.top + box.height / 2 - event.clientY);
+          if (distance < best) {
+            best = distance;
+            target = other;
+          }
+        }
+      }
+      select(target === selected ? null : target);
+    });
+  }
+  function reset() {
+    selected?.focus({preventScroll: true});
+    select(null);
+  }
+  clear.addEventListener('click', reset);
+  hero.addEventListener('keydown', event => {
+    if (event.key === 'Escape' && selected) reset();
+  });
+  motion.addEventListener('click', () => {
+    const paused = document.body.classList.toggle('cosmic-paused');
+    motion.setAttribute('aria-pressed', String(paused));
+    motion.querySelector('path').setAttribute('d', paused ? 'M3 1l8 5-8 5Z' : 'M3 1h2v10H3zm4 0h2v10H7z');
+  });
+  if ('IntersectionObserver' in window) {
+    new IntersectionObserver(([entry]) => {
+      hero.classList.toggle('offscreen', !entry.isIntersecting);
+    }).observe(hero);
+  }
+})();
