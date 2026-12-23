@@ -31,15 +31,15 @@
     N.forEach((_, a) => N.forEach((_, b) => {
       if (b <= a || !linked(a, b)) return;
       const on = sel === a || sel === b;
-      ctx.strokeStyle = on ? "#93c5fd" : `rgba(148,163,184,${sel < 0 ? 0.3 : 0.08})`;
+      ctx.strokeStyle = on ? "#c5a7ff" : `rgba(183,164,224,${sel < 0 ? 0.3 : 0.08})`;
       ctx.beginPath(); ctx.moveTo(pts[a][0], pts[a][1]); ctx.lineTo(pts[b][0], pts[b][1]); ctx.stroke();
     }));
     ctx.font = "11px monospace"; ctx.textAlign = "center";
     pts.forEach(([x, y], i) => {
       ctx.globalAlpha = sel < 0 || sel === i || linked(sel, i) ? 1 : 0.25;
-      ctx.fillStyle = sel === i ? "#f1f5f9" : "#60a5fa";
+      ctx.fillStyle = sel === i ? "#f1f5f9" : "#a88cff";
       ctx.beginPath(); ctx.arc(x, y, sel === i ? 9 : i < 7 ? 6 : 4, 0, 7); ctx.fill();
-      ctx.fillStyle = "#cbd5e1"; ctx.fillText(N[i][0], x, y - 12);
+      ctx.fillStyle = "#d8c9ef"; ctx.fillText(N[i][0], x, y - 12);
     });
     ctx.globalAlpha = 1;
   }
