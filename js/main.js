@@ -11,8 +11,30 @@ function renderProjects(){if(!Array.isArray(PROJECTS))return;for(const p of PROJ
 renderProjects();
 const tabs=[...document.querySelectorAll("[data-view]")],panels=[...document.querySelectorAll("[data-view-panel]")];function setView(view){tabs.forEach(t=>{const active=t.dataset.view===view;t.classList.toggle("is-active",active);t.setAttribute("aria-pressed",String(active))});panels.forEach(p=>p.hidden=p.dataset.viewPanel!==view);try{history.replaceState(null,"",view==="portfolio"?"#portfolio":"#personal")}catch{}}
 tabs.forEach(t=>t.addEventListener("click",()=>setView(t.dataset.view)));if(location.hash==="#portfolio")setView("portfolio");document.getElementById("year").textContent=String(new Date().getFullYear());
-/* Optional ambient pad: generated locally only after the visitor presses Play. */
-let audioCtx=null,oscillators=[],gain=null,isPlaying=false;const musicButton=document.getElementById("musicToggle"),musicLabel=document.getElementById("musicLabel");
-function startAmbient(){const AudioContext=window.AudioContext||window.webkitAudioContext;if(!AudioContext){musicLabel.textContent="Audio unavailable";return}audioCtx=audioCtx||new AudioContext();if(audioCtx.state==="suspended")audioCtx.resume();gain=audioCtx.createGain();gain.gain.setValueAtTime(0,audioCtx.currentTime);gain.gain.linearRampToValueAtTime(.035,audioCtx.currentTime+2);gain.connect(audioCtx.destination);[110,164.81,220].forEach((hz,i)=>{const o=audioCtx.createOscillator(),g=audioCtx.createGain(),filter=audioCtx.createBiquadFilter();o.type=i===1?"sine":"triangle";o.frequency.value=hz;filter.type="lowpass";filter.frequency.value=420;g.gain.value=[.38,.2,.12][i];o.connect(filter);filter.connect(g);g.connect(gain);o.start();oscillators.push(o)});isPlaying=true;musicButton.setAttribute("aria-pressed","true");musicButton.setAttribute("aria-label","Pause ambient sound");musicLabel.textContent="Ambient on"}
-function stopAmbient(){if(gain&&audioCtx){gain.gain.cancelScheduledValues(audioCtx.currentTime);gain.gain.setTargetAtTime(0,audioCtx.currentTime,.18);setTimeout(()=>{oscillators.forEach(o=>{try{o.stop()}catch{}});oscillators=[]},900)}isPlaying=false;musicButton.setAttribute("aria-pressed","false");musicButton.setAttribute("aria-label","Play ambient sound");musicLabel.textContent="Ambient off"}
-musicButton.addEventListener("click",()=>{if(isPlaying)stopAmbient();else startAmbient()});
+/* Shared HTML5 audio player: playback is user-initiated and survives view switches. */
+const playlist=[
+  {title:"Cosmic Ambient",src:"assets/audio/Cosmic%20Ambient.mp3"},
+  {title:"Piano Ambient",src:"assets/audio/Piano%20Ambient.mp3"}
+];
+const player=new Audio();
+player.preload="none";
+player.loop=false;
+player.volume=.35;
+let trackIndex=0;
+const musicButton=document.getElementById("musicToggle");
+const musicLabel=document.getElementById("musicLabel");
+const trackLabel=document.getElementById("musicTrack");
+const volumeControl=document.getElementById("musicVolume");
+const previousButton=document.getElementById("musicPrev");
+const nextButton=document.getElementById("musicNext");
+function showTrack(){trackLabel.textContent=playlist[trackIndex].title}
+function loadTrack(index){trackIndex=(index+playlist.length)%playlist.length;player.pause();player.src=playlist[trackIndex].src;player.load();showTrack();musicButton.setAttribute("aria-pressed","false");musicButton.setAttribute("aria-label","Play "+playlist[trackIndex].title);musicLabel.textContent="Play"}
+async function playTrack(){try{if(!player.src)loadTrack(trackIndex);await player.play();musicButton.setAttribute("aria-pressed","true");musicButton.setAttribute("aria-label","Pause "+playlist[trackIndex].title);musicLabel.textContent="Pause"}catch{musicLabel.textContent="Retry";musicButton.setAttribute("aria-pressed","false");musicButton.setAttribute("aria-label","Retry playback")}}
+function pauseTrack(){player.pause();musicButton.setAttribute("aria-pressed","false");musicButton.setAttribute("aria-label","Play "+playlist[trackIndex].title);musicLabel.textContent="Play"}
+musicButton.addEventListener("click",()=>{if(!player.paused)pauseTrack();else playTrack()});
+previousButton.addEventListener("click",()=>{loadTrack(trackIndex-1);playTrack()});
+nextButton.addEventListener("click",()=>{loadTrack(trackIndex+1);playTrack()});
+volumeControl.addEventListener("input",()=>{player.volume=Number(volumeControl.value)});
+player.addEventListener("ended",()=>{loadTrack(trackIndex+1);playTrack()});
+player.addEventListener("error",()=>{musicLabel.textContent="Unavailable";musicButton.setAttribute("aria-pressed","false");musicButton.setAttribute("aria-label","Track unavailable; skip to next")});
+loadTrack(0);
